@@ -4,7 +4,6 @@ import '../viewModels/ViewModel.dart';
 import 'GetAllBooksScreen.dart';
 import 'PdfViewerScreen.dart';
 
-
 class BookByCategoryScreen extends StatefulWidget {
   final String categoryWise;
 
@@ -56,13 +55,16 @@ class _BookByCategoryScreenState extends State<BookByCategoryScreen> {
                     },
                   );
                 },
-                itemCount: vm.allBooks.length,
+                itemCount: vm.allBooks
+                    .where((b) => b.category == widget.categoryWise)
+                    .toList()
+                    .length,
               );
             }
           },
         ),
       ),
     );
-    ;
+
   }
 }
